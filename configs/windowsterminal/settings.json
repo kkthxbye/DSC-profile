@@ -385,6 +385,7 @@
                 "startingDirectory": "%USERPROFILE%"
             },
             {
+                "colorScheme": "Vintage",
                 "commandline": "C:\\Program Files\\Far Manager\\Far.exe",
                 "guid": "{e9db4c3e-e860-4b8f-a086-c593a0224f55}",
                 "hidden": false,
