@@ -245,6 +245,16 @@ resources:
       - -NoProfile
       - -Command
       - '& "$env:DSC_CONFIG_ROOT\scripts\thunderbird\Install-FluentBird.ps1"'
+- name: Musikcube
+  type: Microsoft.DSC.Transitional/RunCommandOnSet
+  properties:
+    executable: pwsh
+    arguments:
+      - -NoLogo
+      - -NonInteractive
+      - -NoProfile
+      - -Command
+      - '& "$env:DSC_CONFIG_ROOT\scripts\musikcube\Install-Musikcube.ps1"'
 - name: ThunderbirdUserPrefs
   type: Microsoft.DSC.Transitional/RunCommandOnSet
   properties:
