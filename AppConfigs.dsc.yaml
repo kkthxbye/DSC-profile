@@ -279,3 +279,13 @@ resources:
       - -NoProfile
       - -Command
       - '& "$env:DSC_CONFIG_ROOT\visual_assets\fonts\Install-ConsolasNF.ps1"'
+- name: CloudflareCli
+  type: Microsoft.DSC.Transitional/RunCommandOnSet
+  properties:
+    executable: pwsh
+    arguments:
+      - -NoLogo
+      - -NonInteractive
+      - -NoProfile
+      - -Command
+      - 'npm install --global cf'
