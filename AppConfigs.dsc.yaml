@@ -289,3 +289,18 @@ resources:
       - -NoProfile
       - -Command
       - 'npm install --global cf'
+- name: MusicBeeConfig
+  type: Microsoft.DSC.Transitional/RunCommandOnSet
+  properties:
+    executable: pwsh
+    arguments:
+      - -NoLogo
+      - -NonInteractive
+      - -NoProfile
+      - -Command
+      - |
+        # Seed only: MusicBee keeps library paths in this file, so never overwrite an existing one
+        $dir = "$env:LOCALAPPDATA\Packages\50072StevenMayall.MusicBee_kcr266et74avj\LocalCache\Roaming\MusicBee"
+        if (Test-Path "$dir\MusicBee3Settings.ini") { return }
+        New-Item -ItemType Directory -Force -Path $dir
+        Copy-Item -LiteralPath "$env:DSC_CONFIG_ROOT\configs\musicbee\MusicBee3Settings.ini" -Destination $dir

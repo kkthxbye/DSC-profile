@@ -323,6 +323,12 @@ resources:
   properties:
     id: "Mozilla.Thunderbird"
     source: "winget"
+- name: msstore_MusicBee
+  type: Microsoft.WinGet/Package
+  properties:
+    id: "9P4CLT2RJ1RS"
+    source: "msstore"
+    acceptAgreements: true
 - name: winget_xM4ddy.OFGB
   type: Microsoft.WinGet/Package
   dependsOn: ["[resourceId('Microsoft.WinGet/Source', 'winget_source')]"]
